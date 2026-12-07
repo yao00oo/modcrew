@@ -4,6 +4,14 @@
 
 ---
 
+- 2026-12-07 巡检:**0 CHANGED / 0 FETCH-FAIL；无任何原则增量，文档不动，无新 PR、未通知**。5 个自动源全数尝试；执行前工作区干净，`git checkout main && git pull --ff-only` 成功，判断基于最新 main `217fb34`；`bash ~/Project/mcp-doctrine/check_updates.sh` exit 0 且零输出；5 个基线本轮 09:17 全数刷新，非静默失败。另以独立抓取逐源复核：新抓列表/哈希与基线逐项相同，排除「脚本空转但静默」的可能。
+  - 各源结果：spec-releases 无变化（最新正式 tag 仍 `2026-07-28`，发布 `2026-07-28T16:47:49Z`）；spec-deprecated-registry（2026-07-28）无变化（`890b00bcf53bee4e`，正文 3941 字符）；MCP 官方博客无变化（30 篇，最新仍为 07-28 发布与 roadmap 等既有条目）；Anthropic engineering 无变化（24 个 slug）；Cloudflare MCP tag 无变化（20 篇）。
+  - backlog：开轮 1 条遗留——PR #3 跟踪行。`gh pr view 3` 核实仍 **OPEN**、base main、MERGEABLE/CLEAN、0 评论／0 review、最后更新 11-16；按规则继续跟踪，不重复起草、不重复通知。`gh pr list --state open` 另见 [PR #2](https://github.com/yao00oo/modcrew/pull/2) 仍 OPEN（08-24 起、0 评论／0 review），无新内容，不重复起草。
+  - 原则与源索引：不改 `mcp-design-principles.md`、`upstream-sources.md`；Last updated 维持 2026-08-17、上游基准与 SPEC_VERSION 维持 2026-07-28。PR #3 未合并，main 上「上次核验」仍停在 08-17，待过审后随 PR 更新。
+  - 工具：`check_updates.sh` SHA-256 仍为 `bfcd380e…`（mtime 11-16 17:56），本轮未改工具；10-05／10-26／11-23 的废弃页格式归一化提请仍未批准，继续挂账。
+  - 通知：**未发**（无新 PR；FETCH-FAIL 连续轮次为 0；PR #3 已通知且无新内容）。
+  - 收尾：只把本台账提交 main；backlog 保留 PR #3 跟踪行并更新核实日期；本轮仅用 `/tmp/mcp_blog_now.txt`、`/tmp/cf_now.txt`、`/tmp/eng_now.txt` 三份临时核验清单，已删除。
+
 - 2026-11-30 巡檢:**2 CHANGED / 0 FETCH-FAIL；兩篇均無 P1–P8 實質增量，原則正文不動，無新 PR、未通知**。5 個自動源全數嘗試；執行前工作區乾淨，`git checkout main && git pull --ff-only` 成功，判斷基於最新 main `320a95e`；`bash ~/Project/mcp-doctrine/check_updates.sh` exit 0，輸出 2 CHANGED、無 FETCH-FAIL；5 個基線本輪 09:17 全數刷新，非靜默失敗。開輪前 backlog 僅 1 條 PR #3 跟蹤行。
   - 各源結果：spec-releases 無變化（最新正式 tag 仍 `2026-07-28`）；spec-deprecated-registry（2026-07-28）無變化（`890b00…`）；MCP 官方博客 **CHANGED**（新增 1 篇 [Two Years of MCP Builders](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)，2026-11-24）；Anthropic engineering **CHANGED**（slug 集合移出 `multi-agent-research-system`、新增 `migrating-api-to-rust`，仍 24 條）；Cloudflare MCP tag 無變化。
   - CHANGED ①：兩週年回顧／社群致謝文，已全文閱讀。文中協議陳述均為既有事實（2026-07-28 無狀態化是「史上最大修訂」、SDK 累計下載 50 億、下一版計劃明年三月），未發布新規範文本；唯一新資訊是擴展狀態：Events／Skills over MCP 進入 Beta、Enterprise-Managed Authorization 轉 Stable、文件傳輸仍為工作組草案。這些狀態由 P8 已鏈接的 [官方 extensions overview](https://modelcontextprotocol.io/docs/extensions/overview) 實時維護（Tasks Beta→Core、Skills／Events／Server Cards Beta、Apps 與兩項 auth 擴展 Stable），發布時程與文件傳輸亦已由待審 PR #3 覆蓋；重抄一份只會製造會腐爛的副本，故**已閱，無需修訂**，不把回顧文當原則證據。Skills 的 SDK／host 支援仍在實作，P7「MCP 夠不著的客戶端內容」邊界暫不因狀態公告改寫，待客戶端矩陣有實作再評估。
