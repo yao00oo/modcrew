@@ -4,6 +4,15 @@
 
 ---
 
+- 2026-12-21 巡检:**1 CHANGED / 0 FETCH-FAIL；新文为 Swift SDK Tier 1 发布公告，无原则增量，文档不动，无新 PR、未通知**。5 源全检；执行前工作区干净，`git checkout main && git pull --ff-only` 成功（已在 main、与 origin 一致），判断基于最新 main `36f6152`；开轮 backlog 仅 PR #3 跟踪行。
+  - 各源结果：spec-releases 无变化（最新正式 tag 仍 `2026-07-28`）；spec-deprecated-registry（2026-07-28）无变化（`fb4ab1ba6c404e37`）；MCP 官方博客 **CHANGED**（新增 1 篇 [The Official Swift SDK for MCP Reaches Tier 1](https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/)，2026-12-17，30 → 31 篇）；Anthropic engineering 无变化（24 个 slug）；Cloudflare MCP tag 无变化（20 篇）。5 个基线本日 09:17 全部刷新；本轮 0 FETCH-FAIL，脚本调用的 `python3` 正常执行，未再出现 Xcode 许可故障。
+  - CHANGED 结论：**已阅，无关（SDK 分级/发布公告），无需修订**。全文已读：Swift SDK 1.0 达到 Tier 1、100% 通过 2025-11-25 与 2026-07-28 一致性测试、支持 2026-07-28 全部非实验特性（无状态生命周期、MRTR、缓存提示、标准请求头、Tasks/Skills/Server Cards/Apps 扩展、OAuth/CIMD/DCR/EMA 等鉴权、Roots/Sampling/Logging 已废弃）；这些均为既有 2026-07-28 规范与 P2/P3/P5/P8 已有补记的重述，无新规范文本、无新废弃条目（废弃注册表 hash 与基线一致）。文中提及下一版规范计划 2027-03-30、计划新增 Events 扩展与 View-Host bridge 属未来计划，与待审 PR #3 的发布周期记录一致，不据此改写 P1–P8。与 11-02 Ruby SDK Tier 1 公告同属产品/发布公告，按先例判无关。
+  - 原则与源索引：不修改 `mcp-design-principles.md`、`upstream-sources.md`；Last updated 维持 2026-08-17、上游基准与 SPEC_VERSION 维持 2026-07-28。本轮不建分支、不提交任何原则修订、不合并任何 PR。
+  - 历史 PR：`gh pr list --repo yao00oo/modcrew --state open` 及 `gh pr view 3` 核实 [PR #3](https://github.com/yao00oo/modcrew/pull/3) 仍 **OPEN**、base main、MERGEABLE/CLEAN、0 评论／0 review、最后更新 11-16，按 backlog 继续跟踪，不重复起草、不重复通知；[PR #2](https://github.com/yao00oo/modcrew/pull/2) 亦 OPEN、MERGEABLE/CLEAN、0 评论／0 review、最后更新 08-24。没有合并任何 PR。
+  - 工具：`check_updates.sh` 本轮未改（SHA-256 仍为 `bfcd380e…`）；历史未批准的提请（废弃页格式归一化、Python 解释器回退）继续挂账，本轮无新增工具故障或提请。
+  - 通知：**未发**（无新 PR；FETCH-FAIL 连续轮次为 0；PR #3 已通知且无新内容）。
+  - 收尾：只把本台账提交 main；backlog 删除本轮 CHANGED 行，保留 PR #3 跟踪行并更新核实日期；临时档 `/tmp/swift.html` 核验后删除。
+
 - 2026-12-14 巡检:**1 CHANGED（导出格式误报）/ 5 源全检；无原则增量，文档不动，无新 PR、未通知**。执行前工作区干净，`git checkout main && git pull --ff-only` 成功（已在 main、与 origin 一致），判断基于最新 main `3723988`；开轮 backlog 仅 PR #3 跟踪行。
   - 工具故障与绕过（如实记录）：首跑 `bash ~/Project/mcp-doctrine/check_updates.sh` 输出 **3 FETCH-FAIL**（spec-releases、spec-deprecated-registry、anthropic-engineering），根因是本机 `/usr/bin/python3` 因 Xcode 许可未同意而拒绝执行（实测 `exit=69`，stderr 为 “You have not agreed to the Xcode license agreements…”），并非源站故障；spec-deprecated 段另见 curl (56)，是 Python 立即退出导致管道关闭。用临时 PATH 指向 `/opt/homebrew/bin/python3.11` 作为 `python3` 重跑同一脚本后 **5 源全检、0 FETCH-FAIL、1 CHANGED**；5 个基线本日 09:17 全部刷新。环境修复需主人执行 `sudo xcodebuild -license`，或批准给脚本加 Python 解释器回退（见下）；本轮未改脚本。
   - 各源结果：spec-releases 无变化（最新正式 tag 仍 `2026-07-28`，发布 `2026-07-28T16:47:49Z`）；spec-deprecated-registry（2026-07-28）**CHANGED**（`890b00bcf53bee4e` → `fb4ab1ba6c404e37`）；MCP 官方博客无变化（30 篇）；Anthropic engineering 无变化（24 个 slug）；Cloudflare MCP tag 无变化（20 篇）；三份列表与基线逐项相同。
